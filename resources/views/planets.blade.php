@@ -8,9 +8,10 @@
     <ul>
         @foreach ($planets as $planet)
             <li>
-                <a href="/planets/{{ $planet->name }}">{{ $planet->name }}</a>
-                - {{ $planet->description }} ({{ $planet->size_in_km }} km)
-            </li>
+    <a href="/planets/{{ $planet->name }}">{{ $planet->name }}</a>
+    - Solar System: {{ $planet->solarSystem?->name }}
+    - {{ $planet->description }} ({{ $planet->size_in_km }} km)
+</li>
         @endforeach
     </ul>
 </body>
