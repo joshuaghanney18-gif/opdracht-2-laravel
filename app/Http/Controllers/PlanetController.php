@@ -8,16 +8,19 @@ class PlanetController extends Controller
 {
     public function index()
     {
-        $planets = Planet::all();
+       
+        $planets = Planet::with('solarSystem')->get();
 
         return view('planets', ['planets' => $planets]);
     }
 
     public function show($planet)
     {
-        $planetData = Planet::where('name', $planet)->firstOrFail();
+        $planetData = Planet::with('solarSystem')
+            ->where('name', $planet)
+            ->firstOrFail();
 
         return view('planet-detail', ['planet' => $planetData]);
     }
 }
-
+ 
